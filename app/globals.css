@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Body / UI font (design system) and display / numerals font (design system).
+     MBA design palette: navy + gold + brand red. Green is reserved only for
+     explicit success status (see the emerald Badge tone in components/ui.tsx). */
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Navy — chrome/headers anchored to the MBA design (#11233D / #0E1E34). */
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d9e4f5;
+  --color-navy-200: #b3c8e8;
+  --color-navy-300: #86a5d6;
+  --color-navy-400: #5379bc;
+  --color-navy-500: #2f53a0;
+  --color-navy-600: #1e4086;
+  --color-navy-700: #16294a;
+  --color-navy-800: #11233d;
+  --color-navy-900: #0e1e34;
+  --color-navy-950: #060f22;
+
+  /* "bloom" ramp is now MBA GOLD — every existing bloom-* accent/icon renders
+     gold, eliminating the old green brand color across all pages. */
+  --color-bloom-50: #fbf7ec;
+  --color-bloom-100: #f6ead2;
+  --color-bloom-200: #ecd6a6;
+  --color-bloom-300: #e0cb94;
+  --color-bloom-400: #d1b46a;
+  --color-bloom-500: #c99a4e;
+  --color-bloom-600: #a8842f;
+  --color-bloom-700: #8a6a1e;
+  --color-bloom-800: #6b5216;
+  --color-bloom-900: #4a380e;
+
+  /* Gold — MBA brand accent (explicit gold-* scale, same values as above). */
+  --color-gold-50: #fbf7ec;
+  --color-gold-100: #f6ead2;
+  --color-gold-200: #ecd6a6;
+  --color-gold-300: #e0cb94;
+  --color-gold-400: #d1b46a;
+  --color-gold-500: #c99a4e;
+  --color-gold-600: #a8842f;
+  --color-gold-700: #8a6a1e;
+  --color-gold-800: #6b5216;
+  --color-gold-900: #4a380e;
+
+  /* Brand red — MBA design CTA / alert (#D11927). Overrides default red 600/700. */
+  --color-red-50: #fbe0e2;
+  --color-red-100: #f7c4c8;
+  --color-red-500: #d11927;
+  --color-red-600: #d11927;
+  --color-red-700: #b0141f;
+  --color-red-800: #a0141e;
+
+  /* Neutral ink / hairlines from the design. */
+  --color-ink: #21323f;
+  --color-muted: #7a8794;
+  --color-line: #e6eaf0;
+
+  --color-success: #047857;
+}
+
+body {
+  background-color: var(--color-navy-50); /* fallback while the image loads */
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Full-viewport MBA boardroom background. A fixed pseudo-element (not
+   background-attachment: fixed) so it scales with the window and works on iOS
+   Safari / mobile PWA. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/boardroom-bg.png") center / cover no-repeat;
+}
+
+/* Light wash so dark text keeps contrast over the boardroom photo, with a faint
+   navy tint at the edges echoing the design's gradient. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(238, 243, 251, 0.74) 0%,
+    rgba(238, 243, 251, 0.62) 55%,
+    rgba(14, 30, 52, 0.16) 100%
+  );
+}
+
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
